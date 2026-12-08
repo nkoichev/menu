@@ -243,19 +243,31 @@ addEventListener("scroll",()=>{if(tick)return;tick=true;requestAnimationFrame(()
  lastY=y})},{passive:true});
 try{mob.addEventListener("change",()=>setHide(false))}catch(e){}
 
-let secs=[],act=null,spyT=false;
-function observe(){secs=[...document.querySelectorAll("#menu section")];act=null;spy()}
-function spy(){const line=bar.getBoundingClientRect().bottom+12;let id=null;
- for(const s of secs){if(s.style.display==="none")continue;if(s.getBoundingClientRect().top<=line)id=s.id;else break}
- if(!id){const f=secs.find(s=>s.style.display!=="none");id=f?f.id:null}
- if(id===act)return;act=id;
- cats.querySelectorAll("a").forEach(a=>{const on=a.dataset.id===id;a.classList.toggle("on",on);if(on)cats.scrollTo({left:a.offsetLeft-cats.offsetLeft-cats.clientWidth/2+a.offsetWidth/2,behavior:"smooth"})})}
-addEventListener("scroll",()=>{if(spyT)return;spyT=true;requestAnimationFrame(()=>{spyT=false;spy()})},{passive:true});
-bar.addEventListener("transitionend",spy);
+let secs=[],act=null,spyT=false,jump=null,settleT=0;
+function observe(){secs=[...document.querySelectorAll("#menu section")];act=null;jump=null;spy()}
+const vis=s=>s.style.display!=="none";
+const headTop=s=>(s.querySelector("h2")||s).getBoundingClientRect().top;
+function mark(id){if(id===act)return;act=id;
+ cats.querySelectorAll("a").forEach(a=>{const on=a.dataset.id===id;a.classList.toggle("on",on);a.setAttribute("aria-current",on?"true":"false");
+  if(on){const x=a.offsetLeft-cats.offsetLeft-cats.clientWidth/2+a.offsetWidth/2;cats.scrollTo({left:x,behavior:"smooth"})}})}
+function spy(){if(jump){mark(jump);return}
+ const line=bar.getBoundingClientRect().bottom+40,vs=secs.filter(vis);if(!vs.length)return;
+ let id=vs[0].id;for(const s of vs){if(headTop(s)<=line)id=s.id;else break}
+ /* в края на страницата: ако маркираната категория още се вижда, не я сменяме */
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4){const c=act&&document.getElementById(act);if(c&&vis(c)&&headTop(c)<innerHeight)id=act}
+ mark(id)}
+addEventListener("scroll",()=>{
+ if(jump){clearTimeout(settleT);settleT=setTimeout(()=>{jump=null},180)}
+ if(spyT)return;spyT=true;requestAnimationFrame(()=>{spyT=false;spy()})},{passive:true});
+const endJump=()=>{if(jump){const j=jump;jump=null;mark(j)}};
+bar.addEventListener("transitionend",()=>{if(!jump)spy()});
+["wheel","touchstart","keydown"].forEach(ev=>addEventListener(ev,()=>{if(jump){clearTimeout(settleT);jump=null}},{passive:true}));
 cats.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();const s=document.getElementById(a.dataset.id);if(!s)return;
- const top=s.getBoundingClientRect().top+scrollY,hide=mob.matches&&top>scrollY&&top>hero.offsetHeight;setHide(hide);lock=Date.now()+900;
- const off=(hide?bar.offsetHeight-ctl.offsetTop-ctl.offsetHeight:bar.offsetHeight)+12;
- scrollTo({top:Math.max(0,top-off),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+ const h=s.querySelector("h2")||s,top=h.getBoundingClientRect().top+scrollY,down=top>scrollY,hide=mob.matches&&down&&top>hero.offsetHeight;
+ setHide(hide);lock=Date.now()+1200;
+ const visible=hide?bar.offsetHeight-(ctl.offsetTop+ctl.offsetHeight-6):bar.offsetHeight;
+ jump=a.dataset.id;mark(jump);clearTimeout(settleT);settleT=setTimeout(endJump,1500);
+ scrollTo({top:Math.max(0,top-visible-14),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
 
 /* четене на глас */
 const synth=window.speechSynthesis,warned={};let curB=null;
