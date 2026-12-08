@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#39291e">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Менюта">
 <title>Менюта на български</title>
 <meta name="claude:search" content="Неофициални преводи на български на менютата на два ресторанта: сръбски етно ресторант в Белград и хотелски ресторант в Унгария. Всяко ястие е на български, на оригиналния език с бутон за четене на глас и на английски, а цените са в евро. Има превключвател между ресторантите, търсачка, категории и светла или тъмна тема, в стил на хартиено меню.">
 <script>try{const t=localStorage.getItem("zlatar-theme");if(t==="light"||t==="dark")document.documentElement.dataset.mode=t}catch(e){}</script>
@@ -276,6 +282,7 @@ function tts(b,r){
  }catch(err){b.classList.remove("on");toast("Четенето на глас не е разрешено тук.")}}
 
 const h=location.hash.slice(1);cur=R[h]?h:"szarcsa";render();
+if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
 }
 </script>
 </body>
