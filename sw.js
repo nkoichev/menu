@@ -1,6 +1,6 @@
 // Офлайн кеш: страницата се обновява от мрежата при възможност, звукът и иконите се пазят след първото зареждане.
-const CACHE="menu-v9";
-const CORE=["./","./index.html","./manifest.webmanifest","./icons/icon-192-mint.png","./icons/icon-512-mint.png"];
+const CACHE="menu-v10";
+const CORE=["./","./index.html","./manifest.webmanifest","./icons/icon-192-olive.png","./icons/icon-512-olive.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
