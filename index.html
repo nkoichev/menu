@@ -68,33 +68,35 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 6px 14px -12px #0006;transition:transform .25s ease}
 .bar.hide{transform:translateY(calc(-1 * var(--hid,0px)))}
 .bar .in{max-width:900px;margin:0 auto;padding:12px max(4vw,12px) 6px}
-.ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-bottom:10px}
-.ctl input[type=search]{flex:1 1 240px;font:inherit;font-size:18px;padding:10px 14px;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
-.tg{display:flex;align-items:center;gap:9px;font-size:17px;cursor:pointer;min-height:44px;white-space:nowrap}
+.ctl{display:flex;flex-direction:column;gap:6px;padding-bottom:8px}
+.ctl input[type=search]{flex:1;min-width:0;font:inherit;font-size:17px;padding:9px 14px;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.opts{display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap}
+.tg{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;min-height:40px;white-space:nowrap}
 .tg[hidden]{display:none}
-.tg input{width:22px;height:22px;accent-color:var(--clay)}
-.seg{display:flex;background:var(--chip);border-radius:999px;padding:3px;flex:none}
-.seg button{font:inherit;font-size:16px;min-height:42px;padding:6px 14px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;display:flex;gap:7px;align-items:center}
-.seg button svg{width:18px;height:18px}
-.seg button[aria-pressed=true]{background:var(--clay);color:var(--on)}
+.tg input{width:20px;height:20px;accent-color:var(--clay);margin:0}
+.srow{display:flex;gap:8px;align-items:center}
+#th{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+#th svg{width:20px;height:20px}
+#th .i-sun{display:none}:root.is-dark #th .i-sun{display:block}:root.is-dark #th .i-moon{display:none}
 .cw{position:relative;display:flex;align-items:center;gap:4px}
-.cats{flex:1;display:flex;gap:6px;overflow-x:auto;padding:3px 2px;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%)}
+.cats{flex:1;display:flex;gap:8px;overflow-x:auto;padding:4px 2px;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%)}
 .cats::-webkit-scrollbar{display:none}
-.cats a{flex:none;text-decoration:none;color:var(--ink);background:var(--chip);border-radius:999px;padding:6px 11px;font-size:14px;line-height:1.3;white-space:nowrap}
+.cats a{flex:none;text-decoration:none;color:var(--ink);background:var(--chip);border-radius:999px;padding:10px 16px;font-size:17px;font-weight:500;line-height:1.25;white-space:nowrap}
 .cats a.on{background:var(--clay);color:var(--on)}
-.ar{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--clay);font:700 19px/1 "DM Sans",sans-serif;padding:0;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 6px #0002;transition:opacity .2s}
+.ar{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--clay);font:700 22px/1 "DM Sans",sans-serif;padding:0;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 6px #0002;transition:opacity .2s}
 .ar:disabled{opacity:.25;cursor:default;box-shadow:none}
 .hint{font-size:12px;color:var(--mut);margin:2px 0 0;text-align:center}
 </style>
 <nav class="bar" id="bar">
   <div class="in">
     <div class="ctl" id="ctl">
-      <input id="q" type="search" aria-label="Търсене">
-      <label class="tg" id="musL"><input id="mus" type="checkbox" checked> Жива музика (+10%)</label>
-      <label class="tg"><input id="loc" type="checkbox"> <span id="locL">Покажи и местната валута</span></label>
-      <div class="seg" role="group" aria-label="Тема">
-        <button type="button" data-t="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>Светла</button>
-        <button type="button" data-t="dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Тъмна</button>
+      <div class="srow">
+        <input id="q" type="search" aria-label="Търсене">
+        <button id="th" type="button" aria-label="Смени темата"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+      </div>
+      <div class="opts">
+        <label class="tg" id="musL"><input id="mus" type="checkbox" checked> Жива музика +10%</label>
+        <label class="tg"><input id="loc" type="checkbox"> <span id="locL">В местна валута</span></label>
       </div>
     </div>
     <div class="cw">
@@ -215,8 +217,8 @@ function render(){const r=R[cur],p=pref(cur);
  $("#dlgBody").innerHTML=`<div class="kick">${r.kick}</div><h2>${r.title}</h2>${ORN}<p>${r.intro}</p><div class="meta">${r.meta}</div><h3>Добре е да знаете</h3><ul id="info"></ul><p class="note">${r.note}</p>`;
  $("#infoBtn").addEventListener("click",openInfo);
  document.title=r.title.replace("́","")+" – меню на български";
- $("#musL").hidden=!r.music;$("#mus").checked=p.m;$("#loc").checked=p.r;$("#locL").textContent="Покажи и "+r.curName;
- $("#q").value="";$("#q").placeholder=`Търси на български, английски или ${r.langName}…`;$("#none").style.display="none";
+ $("#musL").hidden=!r.music;$("#mus").checked=p.m;$("#loc").checked=p.r;$("#locL").textContent="Цени и в "+r.curName;
+ $("#q").value="";$("#q").placeholder="Търси ястие или напитка…";$("#none").style.display="none";
  $("#menu").innerHTML=r.data.map(c=>`<section id="${c.id}"><h2>${esc(c.t)}</h2><div class="sr-h"><span lang="en">${esc(c.en)}</span> · <span lang="${r.lang}">${esc(c.orig)}</span></div>${c.sub?`<p class="sub">${esc(c.sub)}</p>`:""}${c.items?`<div class="list">${c.items.map(i=>row(i,r)).join("")}</div>`:c.groups.map(g=>`<div class="grp"><p class="gh">${esc(g.g)}</p><div class="list">${g.items.map(i=>row(i,r)).join("")}</div></div>`).join("")}</section>`).join("");
  $("#cats").innerHTML=r.data.map(c=>`<a href="#" data-id="${c.id}">${esc(c.t.replace(/ \(.*\)/,""))}</a>`).join("");
  $("#foot").textContent=r.foot;
@@ -240,10 +242,10 @@ $("#q").addEventListener("input",e=>{const q=fold(e.target.value.trim());let any
  $("#none").style.display=any?"none":"block";act=null;spy()});
 
 /* тема */
-const root=document.documentElement,segs=[...document.querySelectorAll(".seg button")];
+const root=document.documentElement;
 const isDark=()=>root.dataset.mode?root.dataset.mode==="dark":root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
-const lbl=()=>segs.forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.t==="dark")===isDark())));
-segs.forEach(b=>b.addEventListener("click",()=>{root.dataset.mode=b.dataset.t;try{localStorage.setItem("zlatar-theme",b.dataset.t)}catch(e){}lbl()}));
+const lbl=()=>{const d=isDark();root.classList.toggle("is-dark",d);$("#th").setAttribute("aria-label",d?"Светла тема":"Тъмна тема");$("#th").title=d?"Светла тема":"Тъмна тема"};
+$("#th").addEventListener("click",()=>{const m=isDark()?"light":"dark";root.dataset.mode=m;try{localStorage.setItem("zlatar-theme",m)}catch(e){}lbl()});
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",lbl)}catch(e){}
 new MutationObserver(lbl).observe(root,{attributes:true,attributeFilter:["data-theme"]});lbl();
 
