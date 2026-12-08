@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Менюта">
 <title>Менюта на български</title>
 <meta name="claude:search" content="Неофициални преводи на български на менютата на два ресторанта: сръбски етно ресторант в Белград и хотелски ресторант в Унгария. Всяко ястие е на български, на оригиналния език с бутон за четене на глас и на английски, а цените са в евро. Има превключвател между ресторантите, търсачка, категории и светла или тъмна тема, в стил на хартиено меню.">
-<script>window.SCHEMES={"paper":["Хартия",0,"#f6f1e7","#fffaf0","#2d2017","#5e4e3e","#88462c","#9a7038","#44322229","#ebe2d1","#39291e","#fffaf0"],"olive":["Маслина",0,"#f3f4ec","#fbfcf6","#1f2a1c","#55604f","#4f6b2e","#8a7a2f","#1f2a1c24","#e4e8d8","#2b3a22","#fbfcf6"],"sea":["Адриатика",0,"#eef4f7","#fafdff","#13293a","#4b6272","#1f6f8b","#a8771f","#13293a24","#dde8ee","#123247","#fafdff"],"rose":["Роза",0,"#f8efee","#fffafa","#2e1a1c","#6a5052","#a1384a","#9a7038","#2e1a1c22","#f0dfdf","#4a1f2a","#fffafa"],"night":["Нощ",1,"#1e1712","#2a2019","#f3eadb","#c9b9a3","#e0a07f","#d9ad6e","#f3eadb24","#352920","#140f0b","#1e1712"],"wine":["Бордо",1,"#1c0f12","#2a171b","#f5e9e6","#c9b0ae","#e58a8f","#d9ad6e","#f5e9e624","#3a1f25","#12080a","#1c0f12"],"forest":["Гора",1,"#111a15","#1a261f","#e8f0e9","#a9bcae","#8fc79a","#d4b06a","#e8f0e924","#24332a","#0a110d","#111a15"],"graphite":["Графит",1,"#16181b","#212428","#eef0f2","#a9b0b8","#7fb3d5","#d4b06a","#eef0f224","#2b2f34","#0d0f11","#16181b"]};(function(){try{var k=localStorage.getItem("menu-scheme");if(!k){var o=localStorage.getItem("zlatar-theme");if(o==="light")k="paper";if(o==="dark")k="night"}var s=k&&SCHEMES[k];if(!s)return;var r=document.documentElement,n=["bg","card","ink","mut","clay","gold","line","chip","hero","on"];for(var i=0;i<n.length;i++)r.style.setProperty("--"+n[i],s[i+2]);r.style.colorScheme=s[1]?"dark":"light";r.dataset.mode=s[1]?"dark":"light";r.dataset.scheme=k;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=s[10]}catch(e){}})()</script>
+<script>window.FAM={"paper":["Хартия",["#f6f1e7","#fffaf0","#2d2017","#5e4e3e","#88462c","#9a7038","#44322229","#ebe2d1","#39291e","#fffaf0"],["#1e1712","#2a2019","#f3eadb","#c9b9a3","#e0a07f","#d9ad6e","#f3eadb24","#352920","#140f0b","#1e1712"]],"olive":["Маслина",["#f3f4ec","#fbfcf6","#1f2a1c","#55604f","#4f6b2e","#8a7a2f","#1f2a1c24","#e4e8d8","#2b3a22","#fbfcf6"],["#111a15","#1a261f","#e8f0e9","#a9bcae","#8fc79a","#d4b06a","#e8f0e924","#24332a","#0a110d","#111a15"]],"sea":["Адриатика",["#eef4f7","#fafdff","#13293a","#4b6272","#1f6f8b","#a8771f","#13293a24","#dde8ee","#123247","#fafdff"],["#0f1a22","#172631","#e8f1f6","#a6b9c6","#6fb6d0","#d4b06a","#e8f1f624","#20333f","#0a131a","#0f1a22"]],"rose":["Роза",["#f8efee","#fffafa","#2e1a1c","#6a5052","#a1384a","#9a7038","#2e1a1c22","#f0dfdf","#4a1f2a","#fffafa"],["#1c0f12","#2a171b","#f5e9e6","#c9b0ae","#e58a8f","#d9ad6e","#f5e9e624","#3a1f25","#12080a","#1c0f12"]],"graphite":["Графит",["#f3f4f6","#ffffff","#1a1d21","#5a616a","#2f5f8a","#9a7038","#1a1d2122","#e3e6ea","#22262b","#ffffff"],["#16181b","#212428","#eef0f2","#a9b0b8","#7fb3d5","#d4b06a","#eef0f224","#2b2f34","#0d0f11","#16181b"]]};window.applyTheme=function(){try{var r=document.documentElement,ls=localStorage,f=ls.getItem("menu-family"),m=ls.getItem("menu-mode");if(!f){var o=ls.getItem("menu-scheme");var map={paper:["paper","light"],olive:["olive","light"],sea:["sea","light"],rose:["rose","light"],night:["paper","dark"],wine:["rose","dark"],forest:["olive","dark"],graphite:["graphite","dark"]};if(o&&map[o]){f=map[o][0];m=map[o][1]}}if(!FAM[f])f="paper";if(m!=="light"&&m!=="dark")m="auto";var d=m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches),s=FAM[f][d?2:1],n=["bg","card","ink","mut","clay","gold","line","chip","hero","on"];for(var i=0;i<n.length;i++)r.style.setProperty("--"+n[i],s[i]);r.style.colorScheme=d?"dark":"light";r.dataset.mode=d?"dark":"light";r.dataset.family=f;r.dataset.pref=m;var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content=s[8]}catch(e){}};applyTheme()</script>
 <style>
 /* VOICE: спокойно и топло, като меню на семейна кафана; едро и лесно за четене на маса
    IDEA: хартиеното меню на ресторанта – кремава хартия, тъмно дърво, глина и злато
@@ -80,14 +80,20 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .srow{position:relative}
 #pal{position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:min(320px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px #0005;padding:12px}
 #pal[hidden]{display:none}
-#pal h4{margin:4px 4px 6px;font-size:13px;font-weight:700;color:var(--mut)}
-#pal .g{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
-#pal button{font:inherit;font-size:15px;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer;text-align:left}
-#pal button:hover{background:var(--chip)}
-#pal button[aria-checked=true]{border-color:var(--clay);background:var(--chip);font-weight:700}
-#pal .sw{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid #0003;position:relative;overflow:hidden}
-#pal .sw i{position:absolute;inset:50% 0 0 50%}
-#pal .auto{width:100%;justify-content:center;border:1px dashed var(--line)}
+#pal h4{margin:2px 4px 8px;font-size:13px;font-weight:700;color:var(--mut);text-transform:none}
+#pal .seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--chip);border-radius:14px;padding:4px;margin-bottom:14px}
+#pal .seg3 button{font:inherit;font-size:13px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:58px;padding:8px 4px;border:0;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;text-align:center}
+#pal .seg3 svg{width:20px;height:20px}
+#pal .seg3 button[aria-pressed=true]{background:var(--clay);color:var(--on);font-weight:700}
+#pal .fams{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#pal .fams button{font:inherit;font-size:15px;display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 10px;border-radius:12px;border:2px solid transparent;background:transparent;color:var(--ink);cursor:pointer;text-align:left}
+#pal .fams button:hover{background:var(--chip)}
+#pal .fams button[aria-pressed=true]{border-color:var(--clay);background:var(--chip);font-weight:700}
+#pal .sw{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid #0003;position:relative;overflow:hidden;display:flex}
+#pal .sw i{flex:1}
+#pal .sw b{position:absolute;width:12px;height:12px;border-radius:50%;left:9px;top:9px;border:1px solid #fff8}
+#pal .ph{font-size:13px;color:var(--mut);margin:10px 4px 8px}
+#pal .done{width:100%;font:inherit;font-size:16px;font-weight:700;min-height:44px;border:0;border-radius:12px;background:var(--clay);color:var(--on);cursor:pointer}
 .cw{position:relative;display:flex;align-items:center;gap:4px}
 .cats{flex:1;display:flex;gap:8px;overflow-x:auto;padding:4px 2px;scrollbar-width:none;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%)}
 .cats::-webkit-scrollbar{display:none}
@@ -251,25 +257,23 @@ $("#q").addEventListener("input",e=>{const q=fold(e.target.value.trim());let any
   s.style.display=n?"":"none";if(n)any=true});
  $("#none").style.display=any?"none":"block";act=null;spy()});
 
-/* тема и цветови схеми */
-const root=document.documentElement,VARS=["bg","card","ink","mut","clay","gold","line","chip","hero","on"],pal=$("#pal"),thB=$("#th");
-const isDark=()=>root.dataset.mode?root.dataset.mode==="dark":root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
-const metaTC=document.querySelector('meta[name="theme-color"]');
-function applyScheme(k){const s=SCHEMES[k];
- if(!s){VARS.forEach(v=>root.style.removeProperty("--"+v));root.style.colorScheme="";delete root.dataset.mode;delete root.dataset.scheme;if(metaTC)metaTC.content="#39291e"}
- else{VARS.forEach((v,i)=>root.style.setProperty("--"+v,s[i+2]));root.style.colorScheme=s[1]?"dark":"light";root.dataset.mode=s[1]?"dark":"light";root.dataset.scheme=k;if(metaTC)metaTC.content=s[10]}
- try{k?localStorage.setItem("menu-scheme",k):localStorage.removeItem("menu-scheme");localStorage.removeItem("zlatar-theme")}catch(e){}
- drawPal()}
-const opt=k=>{const s=SCHEMES[k];return `<button type="button" role="menuitemradio" data-k="${k}" aria-checked="${root.dataset.scheme===k}"><span class="sw" style="background:${s[2]}"><i style="background:${s[6]}"></i></span>${s[0]}</button>`};
-function drawPal(){const ks=Object.keys(SCHEMES);
- pal.innerHTML=`<h4>Светли</h4><div class="g">${ks.filter(k=>!SCHEMES[k][1]).map(opt).join("")}</div><h4>Тъмни</h4><div class="g">${ks.filter(k=>SCHEMES[k][1]).map(opt).join("")}</div><button type="button" class="auto" data-k="" aria-checked="${!root.dataset.scheme}">Автоматично (като телефона)</button>`}
-const showPal=o=>{pal.hidden=!o;thB.setAttribute("aria-expanded",String(o))};
-thB.addEventListener("click",e=>{e.stopPropagation();drawPal();showPal(pal.hidden)});
-pal.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();applyScheme(b.dataset.k)});
+/* тема: режим (светъл/тъмен/като телефона) + цветова гама */
+const root=document.documentElement,pal=$("#pal"),thB=$("#th");
+const isDark=()=>root.dataset.mode==="dark";
+const MODES=[["light","Светъл",'<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>'],["dark","Тъмен",'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'],["auto","Като телефона",'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>']];
+function setPref(k,v){try{localStorage.setItem(k,v);localStorage.removeItem("menu-scheme");localStorage.removeItem("zlatar-theme")}catch(e){}applyTheme();drawPal()}
+function drawPal(){const f=root.dataset.family||"paper",m=root.dataset.pref||"auto",d=isDark();
+ pal.innerHTML=`<h4>Режим</h4><div class="seg3">${MODES.map(([k,n,ic])=>`<button type="button" data-m="${k}" aria-pressed="${m===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${ic}</svg>${n}</button>`).join("")}</div>
+ <h4>Цветове</h4><div class="fams">${Object.keys(FAM).map(k=>{const L=FAM[k][1],D=FAM[k][2],c=d?D:L;return `<button type="button" data-f="${k}" aria-pressed="${f===k}"><span class="sw"><i style="background:${L[0]}"></i><i style="background:${D[0]}"></i><b style="background:${c[4]}"></b></span>${FAM[k][0]}</button>`}).join("")}</div>
+ <p class="ph">Всяка гама има светъл и тъмен вариант.${m==="auto"?" Сега: "+(d?"тъмен":"светъл")+", като телефона.":""}</p><button type="button" class="done">Готово</button>`}
+const showPal=o=>{if(o)drawPal();pal.hidden=!o;thB.setAttribute("aria-expanded",String(o))};
+thB.addEventListener("click",e=>{e.stopPropagation();showPal(pal.hidden)});
+pal.addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.m)setPref("menu-mode",b.dataset.m);else if(b.dataset.f)setPref("menu-family",b.dataset.f);else if(b.classList.contains("done"))showPal(false)});
 document.addEventListener("click",e=>{if(!pal.hidden&&!pal.contains(e.target))showPal(false)});
 addEventListener("keydown",e=>{if(e.key==="Escape")showPal(false)});
+try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{applyTheme();if(!pal.hidden)drawPal()})}catch(e){}
 addEventListener("scroll",()=>{if(!pal.hidden)showPal(false)},{passive:true});
-drawPal();
 
 /* лента с категории: стрелки, избледняване по краищата */
 const cats=$("#cats"),arL=$("#arL"),arR=$("#arR"),hint=$("#hint");let swiped=false;
