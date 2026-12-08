@@ -2,7 +2,7 @@
 <html lang="bg">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#39291e">
 <link rel="icon" href="icons/icon-192.png">
@@ -34,15 +34,18 @@ h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height
 
 <style>
 .hero{background:var(--hero);color:#f6f1e7}
-.hero .in{max-width:900px;margin:0 auto;padding:18px max(5vw,18px) 32px}
-.rs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px}
-.rs button{font:inherit;text-align:left;cursor:pointer;border:1px solid #f6f1e740;background:transparent;color:#f6f1e7;border-radius:14px;padding:10px 14px;min-height:56px;line-height:1.25}
-.rs button b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:23px;font-weight:600}
-.rs button small{font-size:14px;opacity:.8}
+.hero .in{max-width:900px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) max(5vw,18px) 18px}
+.rs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.rs button{font:inherit;text-align:left;cursor:pointer;border:1px solid #f6f1e740;background:transparent;color:#f6f1e7;border-radius:14px;padding:8px 12px;min-height:52px;line-height:1.2}
+.rs button b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:600}
+.rs button small{font-size:13px;opacity:.8}
 .rs button[aria-pressed=true]{background:#f6f1e7;color:#39291e;border-color:#f6f1e7}
 .kick{color:#e4c28b;font-size:16px}
-.hero h1{font-size:clamp(46px,11vw,76px);margin-top:6px}
-.hero h1 span{display:block;font-size:.42em;font-weight:500;color:#e4c28b;margin-top:6px}
+.ht{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.hero h1{font-size:clamp(38px,9vw,60px)}
+.hero h1 span{display:block;font-size:.45em;font-weight:500;color:#e4c28b;margin-top:4px}
+#infoBtn{flex:none;font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #e4c28b88;background:transparent;color:#f0d7a9;cursor:pointer;display:flex;gap:7px;align-items:center;margin-bottom:4px}
+#infoBtn svg{width:19px;height:19px}
 .orn{display:block;width:180px;height:14px;margin:16px 0 14px}
 .hero p{margin:0;max-width:60ch;font-size:18px}
 .meta{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:10px;font-size:17px}
@@ -61,7 +64,8 @@ h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height
 </header>
 
 <style>
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 6px 14px -12px #0006;transition:transform .25s ease}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--hero);z-index:10}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 6px 14px -12px #0006;transition:transform .25s ease}
 .bar.hide{transform:translateY(calc(-1 * var(--hid,0px)))}
 .bar .in{max-width:900px;margin:0 auto;padding:12px max(4vw,12px) 6px}
 .ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-bottom:10px}
@@ -136,12 +140,26 @@ footer{max-width:900px;margin:0 auto;padding:10px max(5vw,18px) 48px;color:var(-
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:min(92vw,520px);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-size:16px;z-index:20;box-shadow:0 8px 24px #0005;display:none}
 </style>
 <main>
-  <div class="info"><strong>Добре е да знаете</strong><ul id="info"></ul></div>
   <div id="menu"></div>
   <p class="empty" id="none">Нищо не отговаря на търсенето.</p>
   <div id="toast" role="status"></div>
 </main>
 <footer id="foot"></footer>
+<style>
+#dlg{border:0;padding:0;max-width:min(560px,94vw);width:100%;max-height:88vh;border-radius:18px;background:var(--hero);color:#f6f1e7;box-shadow:0 20px 60px #0008}
+#dlg::backdrop{background:#0009}
+#dlg .dw{position:relative;padding:22px 22px 24px;overflow:auto;max-height:88vh}
+#dlg h2{font-size:40px;margin-top:4px}
+#dlg h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:600;margin:18px 0 4px;color:#e4c28b}
+#dlg p{margin:0;font-size:17px}
+#dlg ul{margin:4px 0 0;padding-left:20px;font-size:16px}#dlg li{margin:5px 0}
+#dlg a{color:#f0d7a9}
+#dlg .meta{flex-direction:column;gap:0}#dlg .meta a,#dlg .meta span{white-space:normal}
+#dlg .note{font-size:14px;opacity:.85;margin-top:16px}
+#dlgX{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid #f6f1e744;background:transparent;color:#f6f1e7;font-size:24px;line-height:1;cursor:pointer}
+</style>
+<dialog id="dlg" aria-label="Информация за ресторанта"><div class="dw"><button id="dlgX" type="button" aria-label="Затвори">×</button><div id="dlgBody"></div></div></dialog>
+
 
 <script>
 {
@@ -193,7 +211,9 @@ function prices(){const r=R[cur],p=pref(cur),f=(r.music&&p.m)?1.1:1;
 
 function render(){const r=R[cur],p=pref(cur);
  document.querySelectorAll(".rs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.r===cur)));
- $("#heroIn").innerHTML=`<div class="kick">${r.kick}</div><h1>${r.title}<span>${r.sub}</span></h1>${ORN}<p>${r.intro}</p><div class="meta">${r.meta}</div><div class="note">${r.note}</div>`;
+ $("#heroIn").innerHTML=`<div class="ht"><h1>${r.title}<span>${r.sub}</span></h1><button id="infoBtn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></svg>Информация</button></div>`;
+ $("#dlgBody").innerHTML=`<div class="kick">${r.kick}</div><h2>${r.title}</h2>${ORN}<p>${r.intro}</p><div class="meta">${r.meta}</div><h3>Добре е да знаете</h3><ul id="info"></ul><p class="note">${r.note}</p>`;
+ $("#infoBtn").addEventListener("click",openInfo);
  document.title=r.title.replace("́","")+" – меню на български";
  $("#musL").hidden=!r.music;$("#mus").checked=p.m;$("#loc").checked=p.r;$("#locL").textContent="Покажи и "+r.curName;
  $("#q").value="";$("#q").placeholder=`Търси на български, английски или ${r.langName}…`;$("#none").style.display="none";
@@ -204,6 +224,10 @@ function render(){const r=R[cur],p=pref(cur);
 
 $("#mus").addEventListener("change",e=>{P[cur]=Object.assign(pref(cur),{m:e.target.checked});savePrefs();prices()});
 $("#loc").addEventListener("change",e=>{P[cur]=Object.assign(pref(cur),{r:e.target.checked});savePrefs();prices()});
+const dlg=$("#dlg");
+function openInfo(){try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}}
+$("#dlgX").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 const go=k=>{if(!R[k]||k===cur&&$("#menu").children.length)return;cur=k;render();try{history.replaceState(null,"","#"+k)}catch(e){location.hash=k}};
 document.querySelectorAll(".rs button").forEach(b=>b.addEventListener("click",()=>{go(b.dataset.r);$(".hero").scrollIntoView({block:"start"})}));
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(R[h])go(h)});
