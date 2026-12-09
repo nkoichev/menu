@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest?v=olive">
+<meta name="menu-updated" content="2026-12-09T07:10">
 <meta name="theme-color" content="#2b3a22">
 <link rel="icon" href="icons/icon-192-olive.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-olive.png">
@@ -156,7 +157,17 @@ footer{max-width:900px;margin:0 auto;padding:10px max(5vw,18px) 48px;color:var(-
   <p class="empty" id="none">Нищо не отговаря на търсенето.</p>
   <div id="toast" role="status"></div>
 </main>
+<style>
+footer{text-align:left}
+.upd{max-width:900px;margin:0 auto;padding:4px max(5vw,18px) calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.upd p{margin:0;font-size:14px;color:var(--mut)}
+#updBtn{font:inherit;font-size:16px;font-weight:700;min-height:48px;padding:10px 22px;border:0;border-radius:999px;background:var(--clay);color:var(--on);cursor:pointer;display:flex;gap:8px;align-items:center}
+#updBtn svg{width:19px;height:19px}
+#updBtn.busy svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
 <footer id="foot"></footer>
+<div class="upd"><p>Последна актуализация на менютата: <b id="updDate"></b></p><button id="updBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>Обнови</button></div>
 <style>
 #dlg{border:0;padding:0;max-width:min(560px,94vw);width:100%;max-height:88vh;border-radius:18px;background:var(--hero);color:#f6f1e7;box-shadow:0 20px 60px #0008}
 #dlg::backdrop{background:#0009}
@@ -190,7 +201,7 @@ const R={
    `Куверт (ръжена питка, сомун, урнебес): ${f(250,true)} на човек, ако го поръчате.`,
    `За организирани групи има такса за музика от 300 RSD (${f(300)}) на човек.`,
    "Закуските се сервират до 12:00 и не са включени тук."],
-  foot:"Преведено от менюто на сайта на ресторанта, вкл. ракиите по чашка и вината от Сърбия, Черна гора и по чаша/литър. Пълната винена листа е на сайта на ресторанта. Наличността и цените може да са се променили. При съмнение питайте сервитьора."},
+  foot:"Преведено от менюто на сайта на ресторанта, вкл. ракиите по чашка и вината от Сърбия, Черна гора и по чаша/литър. Пълната винена листа е на сайта на ресторанта. Наличността и цените може да са се променили."},
  szarcsa:{title:"Szárcsa",sub:"Меню · Menu · Étlap",kick:"Хотел и ресторант „Szárcsa“ · Секешфехервар · от 1991",
   intro:"Цялото меню на български, с оригиналното унгарско име (с бутон за прослушване) и английското под всяко ястие. Цените са преизчислени в евро.",
   meta:'<a href="https://www.google.com/maps/search/?api=1&amp;query=Sz%C3%A1rcsa%20Hotel%2C%20Sz%C3%A1rcsa%20u.%201%2C%20Sz%C3%A9kesfeh%C3%A9rv%C3%A1r">Szárcsa u. 1., Székesfehérvár · Google Maps ↗</a><a href="tel:+3622506821">тел. +36 22 506 821</a><span>Пн–сб 12:00–21:30 · нд 12:00–21:00</span>',
@@ -200,7 +211,7 @@ const R={
    "Натиснете унгарското име (бутона с високоговорител), за да чуете как се произнася наименованието на ястието.",
    "В цените не е включена такса за обслужване. Бакшишът е по желание.",
    "Ястията без брашно се правят от безглутенови продукти, но не в безглутенова кухня. При алергии питайте сервитьора; номерата на алергените от оригиналното меню не са включени тук."],
-  foot:"Преведено от унгарското и английското меню на сайта на ресторанта и от винената листа по чаша. Наличността и цените може да са се променили. При съмнение питайте сервитьора."}
+  foot:"Преведено от унгарското и английското меню на сайта на ресторанта и от винената листа по чаша. Наличността и цените може да са се променили."}
 };
 
 const $=s=>document.querySelector(s);
@@ -339,6 +350,18 @@ function tts(b,r){
   if(!v&&!warned[r.lang]){warned[r.lang]=true;toast(`На това устройство няма ${r.langName} глас, затова се чете с най-близкия наличен.`)}
  }catch(err){b.classList.remove("on");toast("Четенето на глас не е разрешено тук.")}}
 
+
+/* актуализация */
+const UPD=document.querySelector('meta[name="menu-updated"]').content;
+const fmtD=s=>{const [d,tm]=s.split("T"),[y,m,dd]=d.split("-").map(Number);const M=["януари","февруари","март","април","май","юни","юли","август","септември","октомври","ноември","декември"];return `${dd} ${M[m-1]} ${y}${tm?", "+tm:""}`};
+$("#updDate").textContent=fmtD(UPD);
+$("#updBtn").addEventListener("click",async()=>{const b=$("#updBtn");if(b.classList.contains("busy"))return;b.classList.add("busy");
+ try{const r=await fetch("./?check="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const h=await r.text();const m=h.match(/name="menu-updated" content="([^"]+)"/);const v=m?m[1]:"";
+  if(v&&v!==UPD){toast("Има нова версия от "+fmtD(v)+". Зарежда се…");
+   try{if("caches" in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}const rg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(rg)await rg.update()}catch(e){}
+   setTimeout(()=>location.reload(),600)}
+  else{toast("Менюто е актуално. Последна промяна: "+fmtD(UPD)+".");b.classList.remove("busy")}
+ }catch(e){toast("Няма връзка с интернет. Показва се запазеното меню.");b.classList.remove("busy")}});
 const h=location.hash.slice(1);cur=R[h]?h:"szarcsa";render();
 if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
 }
