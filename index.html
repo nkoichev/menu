@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest?v=olive">
-<meta name="menu-updated" content="2026-12-09T07:20">
+<meta name="menu-updated" content="2026-12-10T04:50">
 <meta name="theme-color" content="#2b3a22">
 <link rel="icon" href="icons/icon-192-olive.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-olive.png">
@@ -238,7 +238,7 @@ function render(){const r=R[cur],p=pref(cur);
  $("#dlgBody").innerHTML=`<div class="kick">${r.kick}</div><h2>${r.title}</h2>${ORN}<p>${r.intro}</p><div class="meta">${r.meta}</div><h3>Добре е да знаете</h3><ul id="info"></ul><p class="note">${r.note}</p>`;
  $("#infoBtn").addEventListener("click",openInfo);
  document.title=r.title+" – меню на български";
- $("#musL").hidden=!r.music;$("#mus").checked=p.m;$("#loc").checked=p.r;$("#locL").textContent="Цени и в "+r.curName;
+ $("#musL").hidden=!r.music;$("#mus").checked=p.m;$("#loc").checked=p.r;$("#locL").textContent="Цени и "+(/^[вф]/i.test(r.curName)?"във ":"в ")+r.curName;
  $("#q").value="";$("#q").placeholder="Търси ястие или напитка…";$("#none").style.display="none";
  $("#menu").innerHTML=r.data.map(c=>`<section id="${c.id}"><h2>${esc(c.t)}</h2><div class="sr-h"><span lang="en">${esc(c.en)}</span> · <span lang="${r.lang}">${esc(c.orig)}</span></div>${c.sub?`<p class="sub">${esc(c.sub)}</p>`:""}${c.items?`<div class="list">${c.items.map(i=>row(i,r)).join("")}</div>`:c.groups.map(g=>`<div class="grp"><p class="gh">${esc(g.g)}</p><div class="list">${g.items.map(i=>row(i,r)).join("")}</div></div>`).join("")}</section>`).join("");
  $("#cats").innerHTML=r.data.map(c=>`<a href="#" data-id="${c.id}">${esc(c.t.replace(/ \(.*\)/,""))}</a>`).join("");
